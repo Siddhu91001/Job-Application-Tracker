@@ -1,0 +1,84 @@
+/* ===== 1. Colors (light and dark) ===== */
+:root {
+  --bg: #f1f3f7; --panel: #fff; --ink: #172033; --muted: #5c6980;
+  --line: #d8dee8; --accent: #2447d6;
+}
+[data-theme="dark"] {
+  --bg: #0f141c; --panel: #192130; --ink: #e8ecf3; --muted: #95a2b6;
+  --line: #2b3547; --accent: #7b95ff;
+}
+/* One color per status, used by the chart bars and table labels */
+.Applied { --status: #d99a00; }
+.Interview { --status: #2b6ce0; }
+.Selected { --status: #14946f; }
+.Rejected { --status: #cc3b4a; }
+
+/* ===== 2. Page basics ===== */
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.5 "Segoe UI", system-ui, sans-serif; }
+main { max-width: 1100px; margin: 0 auto; padding: 0 20px 32px; }
+h1 { margin: 0; font-size: 1.4rem; }
+h2 { margin: 0 0 12px; font-size: 1.05rem; }
+
+/* ===== 3. Header ===== */
+.top { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; max-width: 1100px; margin: 0 auto; padding: 16px 20px; }
+.row-btns { display: flex; gap: 8px; }
+
+/* ===== 4. Inputs and buttons ===== */
+input, select, textarea, button { font: inherit; color: inherit; border: 1px solid var(--line); border-radius: 6px; background: var(--panel); }
+input, select, textarea { width: 100%; padding: 8px 10px; }
+button { padding: 8px 14px; cursor: pointer; }
+button:hover { border-color: var(--accent); }
+button.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+[data-theme="dark"] button.primary { color: #0f141c; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* ===== 5. Dashboard ===== */
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin-bottom: 16px; }
+.card, .panel { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 16px; }
+.card b { display: block; font-size: 1.9rem; line-height: 1.1; }
+.card span { color: var(--muted); font-size: .9rem; }
+.panel { margin-bottom: 16px; }
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px; }
+.two-col .panel { margin-bottom: 0; }
+.bar-row { display: grid; grid-template-columns: 90px 1fr 30px; gap: 10px; align-items: center; margin-bottom: 8px; }
+.track { background: var(--bg); border-radius: 4px; height: 14px; overflow: hidden; }
+.fill { height: 100%; background: var(--status); }
+.up { padding: 8px 0; border-bottom: 1px solid var(--line); }
+.up:last-child { border: 0; }
+.up small, .empty { color: var(--muted); }
+
+/* ===== 6. Table ===== */
+.toolbar { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 8px; margin-bottom: 12px; }
+.table-wrap { overflow-x: auto; }
+table { width: 100%; min-width: 640px; border-collapse: collapse; }
+th, td { text-align: left; padding: 10px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { color: var(--muted); font-size: .9rem; }
+.pill { display: inline-block; padding: 1px 10px; border-radius: 99px; font-size: .85rem; color: #fff; background: var(--status); }
+td button { padding: 3px 10px; font-size: .85rem; margin-right: 4px; }
+td a { color: var(--accent); }
+
+/* ===== 7. Popup form ===== */
+dialog { width: min(620px, 94vw); padding: 20px; border: 1px solid var(--line); border-radius: 10px; background: var(--panel); color: var(--ink); }
+dialog::backdrop { background: rgba(8, 12, 20, .55); }
+.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0 12px; }
+label { display: block; margin-bottom: 10px; font-size: .9rem; color: var(--muted); }
+label input, label select, label textarea { margin-top: 4px; color: var(--ink); }
+.buttons { display: flex; justify-content: flex-end; gap: 8px; }
+
+/* ===== 8. Mobile screens ===== */
+@media (max-width: 700px) {
+  .two-col, .grid, .toolbar { grid-template-columns: 1fr; }
+}
+
+/* ===== 9. Extra styling ===== */
+.top h1 { color: var(--accent); }
+.card { border-top: 4px solid var(--accent); }
+.card:nth-child(2) { border-top-color: #d99a00; }
+.card:nth-child(3) { border-top-color: #2b6ce0; }
+.card:nth-child(4) { border-top-color: #14946f; }
+tbody tr:hover { background: var(--bg); }
+.avatar { display: inline-grid; place-items: center; width: 32px; height: 32px; margin-right: 8px; border-radius: 50%; background: var(--accent); color: var(--panel); font-weight: 700; }
+select.pill { width: auto; border: 0; cursor: pointer; }
+select.pill option { background: var(--panel); color: var(--ink); }
+.follow-up { margin-top: 4px; font-size: .8rem; color: var(--muted); }

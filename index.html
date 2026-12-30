@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Smart Job Application Tracker</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <h1>Smart Job Application Tracker</h1>
+  <div class="row-btns">
+    <button id="exportBtn">Export CSV</button>   <!-- add this line -->
+    <button id="themeBtn" aria-label="Toggle dark mode">Dark mode</button>
+    <button id="addBtn" class="primary">+ Add application</button>
+  </div>
+</header>
+
+<main>
+  <section class="cards" id="cards" aria-live="polite"></section>
+
+  <div class="two-col">
+    <section class="panel">
+      <h2>Application overview</h2>
+      <div id="bars"></div>
+    </section>
+    <section class="panel">
+      <h2>Upcoming interviews</h2>
+      <div id="upcoming"></div>
+    </section>
+  </div>
+
+  <section class="panel">
+    <h2>Applications</h2>
+    <div class="toolbar">
+      <input id="search" type="search" placeholder="Search company, role or location" aria-label="Search">
+      <select id="filter" aria-label="Filter by status">
+        <option value="All">All status</option>
+        <option>Applied</option><option>Interview</option><option>Selected</option><option>Rejected</option>
+      </select>
+      <select id="sort" aria-label="Sort">
+        <option value="newest">Newest first</option>
+        <option value="oldest">Oldest first</option>
+        <option value="company">Company name</option>
+        <option value="salary">Salary (high to low)</option>
+      </select>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Company</th><th>Role</th><th>Location</th><th>Salary</th><th>Status</th><th>Actions</th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </div>
+  </section>
+</main>
+
+<dialog id="dialog">
+  <form id="form" method="dialog">
+    <h2 id="dialogTitle">Add application</h2>
+    <input type="hidden" name="id">
+    <div class="grid">
+      <label>Company name <input name="company" required></label>
+      <label>Job role <input name="role" required></label>
+      <label>Location <input name="location"></label>
+      <label>Job type
+        <select name="type"><option>Full Time</option><option>Part Time</option><option>Internship</option><option>Contract</option></select>
+      </label>
+      <label>Salary <input name="salary" placeholder="e.g. 4.5 LPA"></label>
+      <label>Applied date <input name="appliedDate" type="date" required></label>
+      <label>Status
+        <select name="status"><option>Applied</option><option>Interview</option><option>Selected</option><option>Rejected</option></select>
+      </label>
+      <label>Application URL <input name="url" type="url" placeholder="https://"></label>
+      <label>Interview date <input name="interviewDate" type="date"></label>
+      <label>Interview time <input name="interviewTime" type="time"></label>
+    </div>
+    <label>Notes <textarea name="notes" rows="3"></textarea></label>
+    <div class="buttons">
+      <button type="button" id="cancelBtn">Cancel</button>
+      <button type="submit" class="primary">Save application</button>
+    </div>
+  </form>
+</dialog>
+
+<script src="script.js"></script>
+</body>
+</html>
